@@ -20,9 +20,33 @@ class ZNSG_App:
         
         self.btn = tk.Button(self.root, text="데이터 등록", width=20, command=self.add_data)
         self.btn.pack(pady=10)
-        
+
+        self.listbox = tk.Listbox(self.root, width=50, height=10)
+        self.listbox.pack(pady=20)
+
     def add_data(self):
-        print(self.ent_name.get())
+        # print(self.ent_name.get())
+        name = self.ent_name.get()
+        content = self.ent_content.get()
+        size = self.ent_size.get()
+
+        if "계좌번호" in content or "비밀번호" in content:
+            level = "개인정보"
+        else:
+            level = "일반정보"
+        self.db_list.append({
+            "name" : name,
+            "level" : level,
+            "size" : size
+        })
+        self.refresh_list() 
+
+
+    def refresh_list(self):
+        self.listbox.delete(0, tk.END)
+        for data in self.db_list:
+            display_text = f"{data['level']} {data['name']} ({data['size']}MB)"
+            self.listbox.insert(tk.END, display_text)
 
 if __name__ == "__main__":
     root = tk.Tk()
